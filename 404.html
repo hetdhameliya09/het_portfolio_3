@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,500;0,600;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/page.css">
 <style>
-  body{min-height:100vh;display:flex;flex-direction:column}
+  body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
   /* one rhythm: G = the site's 18px gutter. label —2G— number —(fade)— message —2G— buttons */
   main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--gap) var(--m) calc(var(--gap) * 3)}
   .fig{margin-bottom:calc(var(--gap) * 2)}
@@ -44,6 +44,7 @@
     .btns{grid-template-columns:1fr;align-self:stretch}
   }
 </style>
+<link rel="stylesheet" href="/assets/responsive.css">
 </head>
 <body>
   <nav class="nav">
@@ -98,6 +99,7 @@
   addEventListener('resize', fit);
 })();
 </script>
+<script src="/assets/menu.js"></script>
 <script type="module" src="/assets/liquid-nav.js"></script>
 </body>
 </html>

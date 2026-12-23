@@ -37,7 +37,7 @@
 
   .helix{position:relative;height:700vh}
   .stage{position:relative;height:var(--stage-h,100vh);overflow:hidden}
-  .view{position:absolute;left:0;top:0;width:100%;height:100vh;z-index:2;pointer-events:none}
+  .view{position:absolute;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:2;pointer-events:none}
 
   /* every hero layer is a 1440 x 900 design box, scaled by --u and centred */
   .box{position:absolute;left:50%;top:50%;width:calc(1440 * var(--u));height:calc(900 * var(--u));transform:translate(-50%,-50%)}
@@ -94,6 +94,7 @@
   }
 </style>
 <link rel="stylesheet" href="assets/footer.css">
+<link rel="stylesheet" href="assets/responsive.css">
 </head>
 <body>
 <section class="helix">
@@ -183,16 +184,19 @@ PROJECTS.slice(0, GRID_N).forEach((p, i) => {
 });
 
 /* ---------- layout ---------- */
-const PIN_VH = (w) => (w < 768 ? 2.5 : 6);
-const pinLen = () => innerHeight * PIN_VH(innerWidth);
-const partLen = () => pinLen() * 0.45 + innerHeight * 0.5;
+// screen height that stays put while a phone's address bar slides in and out
+const view = $('.view'), vh = () => view.offsetHeight;
+const phone = () => innerWidth < 768 && vh() > innerWidth;   // phone held upright
+const PIN_VH = () => (phone() ? 2.5 : innerWidth < 768 ? 4 : 6);
+const pinLen = () => vh() * PIN_VH();
+const partLen = () => pinLen() * 0.45 + vh() * 0.5;
 function layout() {
-  const W = innerWidth, H = innerHeight;
-  const gridTop = W < 768 ? H * 0.3 : H * 374 / 825;
+  const W = innerWidth, H = vh();
+  const gridTop = phone() ? H * 0.3 : H * 374 / 825;
   work.style.top = gridTop + 'px';
   const stageH = Math.max(H, gridTop + work.offsetHeight + W * 50 / 1440);
   stage.style.setProperty('--stage-h', stageH + 'px');
-  section.style.height = (reduced ? stageH : H * PIN_VH(W) + stageH) + 'px';
+  section.style.height = (reduced ? stageH : H * PIN_VH() + stageH) + 'px';
 }
 layout();
 
@@ -241,7 +245,7 @@ function init() {
   const scene = new THREE.Scene();
   const camDist = (w) => (w < 768 ? 28 : w < 1200 ? 24 : 22);
   const camFov = (w) => (w < 768 ? 58 : w < 1200 ? 54 : 52);
-  const camera = new THREE.PerspectiveCamera(camFov(innerWidth), innerWidth / innerHeight, 0.1, 300);
+  const camera = new THREE.PerspectiveCamera(camFov(innerWidth), innerWidth / vh(), 0.1, 300);
 
   /* curve */
   const R = 12, TURNS = 2;
@@ -350,12 +354,12 @@ function init() {
     scene.add(m); cards.push(m);
   }
   function buildGridCards() {
-    const W = innerWidth, H = innerHeight;
+    const W = innerWidth, H = vh();
     const fov = camFov(W), dist = camDist(W);
     const ppu = H / (2 * Math.tan(fov * Math.PI / 360) * dist);
     const halfH = Math.tan(fov * Math.PI / 360) * dist, halfW = (W / H) * halfH;
     const stageTop = stage.getBoundingClientRect().top;
-    const cols = W < 768 ? 3 : 6;
+    const cols = phone() ? 3 : 6;
     work.querySelectorAll('.cell-img').forEach((img, i) => {
       const m = cards[i]; if (!m) return;
       const r = img.getBoundingClientRect();
@@ -390,7 +394,7 @@ function init() {
 
   /* camera + resize */
   function sizeGL() {
-    const W = innerWidth, H = innerHeight;
+    const W = innerWidth, H = vh();
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(W, H, false);
     camera.fov = camFov(W); camera.aspect = W / H;
@@ -400,12 +404,16 @@ function init() {
   sizeGL();
   const afterLayout = () => { layout(); ScrollTrigger.refresh(); buildGridCards(); };
   Promise.all([...work.querySelectorAll('img')].map((i) => i.decode().catch(() => {}))).then(afterLayout);
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { sizeGL(); afterLayout(); }, 120); });
+  let rt, size = innerWidth + 'x' + vh();
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
+    const now = innerWidth + 'x' + vh(); if (now === size) return;   // only the address bar moved
+    size = now; sizeGL(); afterLayout(); wake();
+  }, 120); });
 
   /* hover */
   const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(-9, -9);
   let hovered = null;
-  canvas.addEventListener('pointermove', (e) => { mouse.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); wake(); });
+  canvas.addEventListener('pointermove', (e) => { mouse.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / vh()) * 2 + 1); wake(); });
   canvas.addEventListener('pointerleave', () => { mouse.set(-9, -9); wake(); });
 
   /* render gate */
@@ -470,6 +478,7 @@ function init() {
   });
 }
 </script>
+<script src="assets/menu.js"></script>
 <script type="module" src="assets/liquid-nav.js"></script>
 </body>
 </html>

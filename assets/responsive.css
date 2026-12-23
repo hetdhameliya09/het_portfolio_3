@@ -1,0 +1,147 @@
+/* Responsive layer, loaded last on every page.
+   The design is drawn at 1440 x 900 and scaled by --u. This file keeps it readable and well composed when the
+   screen is very different from that:
+     phones, upright        up to 767px wide
+     phones, sideways       landscape and up to 500px tall
+     tablets, upright       768px and wider, taller than wide
+     small laptops          text has a minimum size
+     large and ultrawide    small text grows with the rest, big images stay within the screen */
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* ---------- text never shrinks below a readable size, and grows on large screens ---------- */
+.ui{font-size:max(11px, calc(11 * var(--u)))}
+.label,.cap,.f span,.wf-h,.wf-base{font-size:max(11px, calc(11 * var(--u)))}
+.statement{font-size:max(26px, calc(44 * var(--u)))}
+.info .lead{font-size:max(22px, calc(28 * var(--u)))}
+.info dd{font-size:max(18px, calc(26 * var(--u)))}
+.facts ul{font-size:max(15px, calc(15 * var(--u)))}
+input,select,textarea{font-size:max(18px, calc(18 * var(--u)))}
+.note{font-size:max(12px, calc(12 * var(--u)))}
+button,.btn,.wf-btn{font-size:max(13px, calc(13 * var(--u)))}
+.msg{font-size:max(17px, calc(26 * var(--u)))}
+.wf-lead{font-size:max(21px, calc(26 * var(--u)))}
+.wf-col{font-size:max(15px, calc(16 * var(--u)))}
+
+/* ---------- pieces that must never push past their column ---------- */
+.f,.info,form{min-width:0}
+.info dd{overflow-wrap:anywhere}
+#sendBtn,.btn,.wf-btn{white-space:nowrap}
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:0}
+input,select{height:2.75em}
+.pic .frame{max-width:calc(90vh * .75)}
+
+/* ---------- everything wider than a phone ---------- */
+@media (min-width:768px){
+  :root{--m:max(24px, calc(40 * var(--u)))}
+  .nav{height:max(68px, calc(90 * var(--u)))}
+  .logo,.book,.links{top:max(26px, calc(36 * var(--u)))}
+  .head{padding-top:max(28px, calc(60 * var(--u)))}
+  .intro,.body{margin-top:max(48px, calc(80 * var(--u)))}
+  .facts{margin-top:max(40px, calc(72 * var(--u)))}
+  form{row-gap:max(26px, calc(30 * var(--u)))}
+
+  /* home: menu, intro text and scroll cue sit on the real screen edges, whatever its shape */
+  .view .nav.box,.view .foot.box{left:0;top:0;width:100%;height:100%;transform:none}
+  .view .foot.box{height:100svh}
+  .view .logo{left:var(--m)}
+  .view .book{right:var(--m)}
+  .view .bio{left:var(--m);top:auto;bottom:max(18px, calc(36 * var(--u)));width:max(236px, calc(300 * var(--u)));
+    font-size:max(13px, calc(15 * var(--u)));line-height:1.27}
+  .view .scroll-cue{right:var(--m);top:auto;bottom:max(20px, calc(38 * var(--u)))}
+  .view .fig{font-size:max(10px, calc(10 * var(--u)));top:auto;bottom:calc(709 * var(--u) + max(8px, calc(15 * var(--u))))}
+}
+
+/* ---------- tablets held upright ---------- */
+@media (min-width:768px) and (max-aspect-ratio:1/1){
+  .view .frame{--u:calc(100vw / 1100);top:45%}
+  .title{font-size:26vw}
+}
+
+/* ---------- tablets and small laptops: one column where two get cramped ---------- */
+@media (min-width:768px) and (max-width:1023px){
+  .facts{grid-template-columns:1fr 1fr;row-gap:28px}
+  .info,form{grid-column:1 / -1}
+  form{margin-top:64px}
+  .info dl{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:1fr;column-gap:var(--gap);margin-top:32px}
+}
+
+/* ---------- phones ---------- */
+@media (max-width:767px){
+  .count,.cap{font-size:11px}
+  .nav{height:64px}
+  .logo,.book{top:27px}
+  .book{right:66px}
+
+  /* home */
+  .view .nav,.view .foot{height:100svh}
+  .view .fig{font-size:10px;left:auto;right:calc(219.5 * var(--u));top:auto;bottom:calc(709 * var(--u) + 6px)}
+  .view .counter{font-size:10px}
+  .view .bio{width:min(100% - 40px, 310px);bottom:50px}
+  .view .scroll-cue{right:auto;left:20px;bottom:22px}
+
+  /* 404 */
+  .code{font-size:min(46vw, 48vh)}
+}
+
+/* ---------- phones held sideways ---------- */
+@media (max-width:767px) and (orientation:landscape){
+  .view{--u:min(calc(100vw / 1100), calc(100vh / 900))}
+  .view .frame{top:50%}
+  .view .bio{width:200px;font-size:12px;line-height:1.3;bottom:18px}
+  .view .scroll-cue{left:auto;right:20px;bottom:18px}
+  .view .counter{display:none}
+  .view ~ .work{grid-template-columns:repeat(6,1fr)}
+  .title{font-size:42vh}
+  .btns{grid-template-columns:1fr 1fr;align-self:center}
+  form{grid-template-columns:1fr 1fr}
+}
+@media (min-width:768px) and (max-height:500px){
+  .view .fig,.view .counter{font-size:10px}
+  .view .bio{width:220px;font-size:12px}
+  .wf-top{padding-top:40px;padding-bottom:44px}
+}
+
+/* ---------- ultrawide ---------- */
+@media (min-width:1600px){
+  .band-frame{max-height:100vh}
+  .band-frame img{object-position:50% 60%}
+}
+
+/* ---------- easier to tap on touch screens (the look does not change) ---------- */
+@media (pointer:coarse){
+  .logo::after,.book::after,.links a::after{content:"";position:absolute;inset:-16px -8px}
+  .wf-col a,.wf-base a{position:relative}
+  .wf-col a::after,.wf-base a::after{content:"";position:absolute;inset:-6px -10px}
+}
+
+/* ---------- phone menu (assets/menu.js) ---------- */
+.menu-btn{display:none}
+@media (max-width:767px){
+  .menu-btn,.menu-x{display:block;position:absolute;right:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;color:var(--white);cursor:pointer;pointer-events:auto}
+  .menu-btn:hover,.menu-x:hover{opacity:1}
+  .menu-btn i,.menu-x i{position:absolute;left:11px;width:22px;height:2px;background:currentColor}
+  .menu-btn i:first-child{top:17px}
+  .menu-btn i:last-child{top:25px}
+  .menu-x i{top:21px;transform:rotate(45deg)}
+  .menu-x i:last-child{transform:rotate(-45deg)}
+}
+.menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:var(--red);color:var(--white);overflow:auto}
+.menu::backdrop{background:var(--red)}
+.menu-in{min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:84px 20px 26px}
+.menu-logo{position:absolute;left:20px;top:27px}
+.menu-list{display:flex;flex-direction:column;align-items:flex-start;gap:min(20px, 2.4vh)}
+.menu-list a{font-family:Anton,Impact,sans-serif;font-size:min(21vw, 12.5vh);line-height:1.12;letter-spacing:-.015em;text-transform:uppercase}
+.menu-list a[aria-current]{color:transparent;-webkit-text-stroke:1.5px var(--white)}
+.menu-more{display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,239,179,.32);padding-top:20px}
+.menu-more a{padding:8px 0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.menu a:focus-visible,.menu-btn:focus-visible,.menu-x:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+@media (orientation:landscape){
+  .menu-in{gap:14px;padding:72px 20px 12px}
+  .menu-list{flex-flow:row wrap;gap:4px 32px}
+  .menu-list a{font-size:min(13vw, 21vh)}
+}
+@media (prefers-reduced-motion: no-preference){
+  .menu[open] .menu-list a{animation:menu-in .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * .05s)}
+  @keyframes menu-in{from{opacity:0;transform:translateY(18px)}}
+}

@@ -74,6 +74,7 @@
   }
 </style>
 <link rel="stylesheet" href="assets/footer.css">
+<link rel="stylesheet" href="assets/responsive.css">
 </head>
 <body>
   <nav class="nav">
@@ -143,7 +144,7 @@ function layout() {
   const cs = getComputedStyle(gallery);
   const W = gallery.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gap')) || 18;
-  const target = innerWidth < 768 ? 170 : Math.max(260, Math.min(460, innerHeight * 0.46));
+  const target = innerWidth < 768 ? 170 : Math.max(260, Math.min(Math.max(460, innerHeight * 0.4), innerHeight * 0.46));
   const n = PHOTOS.length, best = new Array(n + 1).fill(Infinity), cut = new Array(n + 1).fill(0);
   const hOf = (i, j) => { let s = 0; for (let k = i; k < j; k++) s += PHOTOS[k].r; return (W - gap * (j - i - 1)) / s; };
   best[0] = 0;
@@ -182,6 +183,7 @@ layout();
 tiles.forEach((t) => io.observe(t));
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 100); });
 </script>
+<script src="assets/menu.js"></script>
 <script type="module" src="assets/liquid-nav.js"></script>
 </body>
 </html>
