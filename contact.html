@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* refresh always starts at the top (links to a section, like #book, still jump there) */if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)scrollTo(0,0);else addEventListener('DOMContentLoaded',function(){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();});</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Het Dhameliya</title>
+<meta name="description" content="Book a shoot with Het Dhameliya: concerts, events, portraits or a film. Tell me what you’re planning.">
+<meta name="theme-color" content="#013E37">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Het Dhameliya">
+<meta property="og:title" content="Contact — Het Dhameliya">
+<meta property="og:description" content="Book a shoot with Het Dhameliya: concerts, events, portraits or a film. Tell me what you’re planning.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,500;0,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/page.css">
+<style>
+  .body{margin-top:calc(80 * var(--u));align-items:start}
+  .info{grid-column:1 / span 4}
+  .info .lead{font-size:calc(28 * var(--u));line-height:1.2;font-weight:700;font-style:italic;margin-top:var(--gap)}
+  .info dl{margin-top:calc(56 * var(--u))}
+  .info dt{padding-top:var(--gap)}
+  .info dd{font-size:clamp(18px, calc(26 * var(--u)), 26px);font-weight:500;padding:8px 0 var(--gap);border-bottom:1px solid var(--line)}
+  .info dd a{transition:opacity .25s}
+  .info dd a:hover{opacity:.6}
+
+  form{grid-column:6 / span 7;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap);row-gap:calc(30 * var(--u));scroll-margin-top:40px}
+  form .label{grid-column:1 / -1}
+  .f{display:flex;flex-direction:column;gap:10px}
+  .f.wide{grid-column:1 / -1}
+  .f[hidden]{display:none}
+  .f span{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+  input,select,textarea{font:inherit;font-size:18px;font-weight:500;color:var(--white);background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0 12px;border-radius:0;outline:none;transition:border-color .25s;width:100%}
+  input::placeholder,textarea::placeholder{color:rgba(255,239,179,.45)}
+  input:focus,select:focus,textarea:focus{border-color:var(--white)}
+  select{appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--white) 50%),linear-gradient(135deg,var(--white) 50%,transparent 50%);background-position:calc(100% - 10px) 55%,calc(100% - 4px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+  select option{color:#111}
+  input[type=date]{color-scheme:dark}
+  /* browser autofill paints fields light blue with black text: keep them green with butter text */
+  input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,input:autofill{
+    -webkit-text-fill-color:var(--white);caret-color:var(--white);
+    -webkit-box-shadow:0 0 0 1000px var(--red) inset;box-shadow:0 0 0 1000px var(--red) inset;
+    transition:background-color 99999s ease-in-out 0s}
+  select:disabled{opacity:.5;cursor:not-allowed}
+  select:invalid,select option[value=""]{color:rgba(255,239,179,.45)}
+  select option{color:#111}
+  select optgroup{color:#555;font-style:normal}
+  textarea{resize:vertical;min-height:120px}
+  .send{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;gap:var(--gap);margin-top:8px}
+  button{font:inherit;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red);background:var(--white);border:0;padding:18px 28px;cursor:pointer;transition:opacity .25s}
+  button:hover{opacity:.85}
+  button:disabled{opacity:.5;cursor:wait}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+  button.ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 1px var(--white)}
+  .note{font-size:12px;line-height:1.5;opacity:.85;max-width:320px}
+  .done{grid-column:1 / -1;font-size:15px;font-weight:600;min-height:1.4em}
+  @media (max-width:767px){
+    .title{font-size:calc((100vw - 40px) / 3.1)}   /* "CONTACT" is wider than the other titles: fit it inside the 20px margins */
+    .info{grid-column:1 / -1}
+    .info .lead{font-size:22px}
+    form{grid-column:1 / -1;grid-template-columns:1fr;margin-top:48px;row-gap:24px}
+    .send{flex-direction:column;align-items:stretch}
+    .btns{justify-content:stretch} .btns button{flex:1}
+  }
+</style>
+<link rel="stylesheet" href="assets/footer.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="logo ui" href="index.html">HetDhameliya</a>
+    <div class="links ui"><a href="index.html">Home</a><span>/</span><a href="work.html">Work</a><span>/</span><a href="about.html">About</a><span>/</span><a class="on" href="contact.html">Contact</a></div>
+    <a class="book ui" href="contact.html#book">Book a shoot ↗</a>
+  </nav>
+
+  <header class="head">
+    <h1 class="title">Contact</h1>
+    <div class="ui head-note">Films &amp; Stills</div>
+  </header>
+
+  <section class="grid body">
+    <div class="info rise">
+      <span class="label">( Say hello )</span>
+      <p class="lead">Concerts, events, portraits or a film — tell me what you're planning.</p>
+      <dl>
+        <dt class="label">Instagram</dt>
+        <dd><a id="ig" href="#" target="_blank" rel="noopener"></a></dd>
+        <dt class="label wa-row">WhatsApp</dt>
+        <dd class="wa-row"><a id="wa" href="#" target="_blank" rel="noopener"></a></dd>
+        <dt class="label email-row">Email</dt>
+        <dd class="email-row"><a id="mail" href="#"></a></dd>
+      </dl>
+    </div>
+
+    <form id="book" class="rise" novalidate>
+      <span class="label">( Book a shoot )</span>
+      <label class="f"><span>Name</span><input name="name" required autocomplete="name" placeholder="Your name"></label>
+      <label class="f"><span>Email or phone</span><input name="reply" required placeholder="How should I reply?"></label>
+      <label class="f"><span>Type of shoot</span>
+        <select name="type"><option>Concert / live music</option><option>Event / festival</option><option>Portrait</option><option>Film</option><option>Something else</option></select>
+      </label>
+      <label class="f"><span>Date</span><input name="date" type="date"></label>
+      <label class="f"><span>State</span>
+        <select name="state" id="state" required><option value="" selected disabled>Select a state</option></select>
+      </label>
+      <label class="f"><span>City</span>
+        <select name="city" id="city" disabled><option value="" selected disabled>Select a state first</option></select>
+      </label>
+      <label class="f wide" id="otherWrap" hidden><span>Your city / town</span><input name="cityOther" id="cityOther" placeholder="Type your city or town"></label>
+      <label class="f wide"><span>Message</span><textarea name="msg" placeholder="A few lines about the shoot"></textarea></label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+      <div class="send">
+        <p class="note" id="how"></p>
+        <div class="btns">
+          <button type="button" class="ghost" id="waBtn">WhatsApp ↗</button>
+          <button type="submit" id="sendBtn">Send enquiry ↗</button>
+        </div>
+      </div>
+      <p class="done" id="done" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <footer class="wf">
+  <div class="wf-box">
+    <div class="wf-top">
+      <div class="wf-say">
+        <span class="wf-h">( Say hello )</span>
+        <p class="wf-lead">Concerts, events, portraits or a film — tell me what you’re planning.</p>
+        <a class="wf-btn" href="contact.html#book">Book a shoot <span aria-hidden="true">↗</span></a>
+      </div>
+      <nav class="wf-cols" aria-label="Footer">
+        <div class="wf-col"><span class="wf-h">What I shoot</span><span>Concerts &amp; live music</span><span>Events &amp; festivals</span><span>Portraits</span><span>Films</span></div>
+        <div class="wf-col"><span class="wf-h">Pages</span><a href="index.html">Home</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+        <div class="wf-col"><span class="wf-h">Connect</span><a href="https://www.instagram.com/het.dhameliya/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a><a href="mailto:hetdhameliyaa.n@gmail.com">Email <span aria-hidden="true">↗</span></a></div>
+      </nav>
+    </div>
+    <div class="wf-mark wf-neon" role="img" aria-label="Dhameliya, written in red neon">
+      <img class="wf-off" src="assets/neon-off-1200.webp" srcset="assets/neon-off-1200.webp 1200w, assets/neon-off-2400.webp 2400w" sizes="(max-width:767px) calc(100vw - 40px), calc(100vw - 80px)" width="2400" height="876" alt="" loading="lazy" decoding="async">
+      <img class="wf-on" src="assets/neon-on-1200.webp" srcset="assets/neon-on-1200.webp 1200w, assets/neon-on-2400.webp 2400w" sizes="(max-width:767px) calc(100vw - 40px), calc(100vw - 80px)" width="2400" height="876" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="wf-base"><span>© 2026 Het Dhameliya</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top <span aria-hidden="true">↑</span></a></div>
+  </div>
+</footer>
+<script src="assets/footer.js" defer></script>
+
+<script src="assets/india.js"></script>
+<script>
+/* ---------------- your details ----------------
+   EMAIL     → enquiries are delivered straight to this inbox (via formsubmit.co, free, no account).
+               The very first enquiry sends you one "Activate form" email — click it once.
+   WHATSAPP  → country code + number, digits only (India: 91XXXXXXXXXX). Adds a WhatsApp button.
+   INSTAGRAM → used when neither of the above is set.                                       */
+const EMAIL = 'hetdhameliyaa.n@gmail.com';
+const WHATSAPP = '';
+const INSTAGRAM = 'het.dhameliya';        // the real account the link opens
+const INSTAGRAM_NAME = 'storiedbyhet';    // the name shown on the page
+
+const $ = (id) => document.getElementById(id);
+const form = $('book'), done = $('done'), sendBtn = $('sendBtn'), waBtn = $('waBtn');
+
+$('ig').href = `https://www.instagram.com/${INSTAGRAM}/`; $('ig').textContent = '@' + INSTAGRAM_NAME + ' ↗';
+if (EMAIL) { $('mail').href = 'mailto:' + EMAIL; $('mail').textContent = EMAIL; }
+else document.querySelectorAll('.email-row').forEach((el) => (el.style.display = 'none'));
+if (WHATSAPP) { $('wa').href = `https://wa.me/${WHATSAPP}`; $('wa').textContent = '+' + WHATSAPP.replace(/^(\d{2})(\d{5})(\d+)$/, '$1 $2 $3') + ' ↗'; }
+else { document.querySelectorAll('.wa-row').forEach((el) => (el.style.display = 'none')); waBtn.style.display = 'none'; }
+$('how').textContent = EMAIL
+  ? 'Your enquiry goes straight to my inbox.'
+  : WHATSAPP ? 'Opens WhatsApp with your enquiry already typed — just press send.'
+  : 'Copies your enquiry and opens an Instagram DM — just paste and send.';
+
+/* State → City */
+const stateSel = $('state'), citySel = $('city'), otherWrap = $('otherWrap'), cityOther = $('cityOther');
+const group = (label, obj) => { const g = document.createElement('optgroup'); g.label = label;
+  Object.keys(obj).sort().forEach((n) => g.append(new Option(n, n))); return g; };
+stateSel.append(group('States', INDIA.states), group('Union territories', INDIA.territories));
+const citiesOf = (st) => INDIA.states[st] || INDIA.territories[st] || [];
+stateSel.addEventListener('change', () => {
+  citySel.textContent = '';
+  citySel.append(new Option('Select a city', '', true, true)); citySel.options[0].disabled = true;
+  citiesOf(stateSel.value).slice().sort().forEach((c) => citySel.append(new Option(c, c)));
+  citySel.append(new Option('Other city…', '__other'));
+  citySel.disabled = false; citySel.focus();
+  otherWrap.hidden = true; cityOther.value = '';
+});
+citySel.addEventListener('change', () => {
+  otherWrap.hidden = citySel.value !== '__other';
+  if (!otherWrap.hidden) cityOther.focus();
+});
+form.addEventListener('reset', () => setTimeout(() => {
+  citySel.textContent = ''; citySel.append(new Option('Select a state first', '', true, true));
+  citySel.options[0].disabled = true; citySel.disabled = true; otherWrap.hidden = true;
+}));
+
+// no past dates: the picker greys out every day before today (local time, refreshed on focus past midnight)
+const today = () => { const n = new Date(); return new Date(n - n.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+form.date.min = today();
+form.date.addEventListener('focus', () => { form.date.min = today(); });
+
+const read = () => {
+  const d = Object.fromEntries(new FormData(form));
+  if (d._honey) return null;                                    // bot filled the hidden field
+  if (!d.name.trim() || !d.reply.trim()) { done.textContent = 'Please add your name and how to reach you.'; (d.name.trim() ? form.reply : form.name).focus(); return null; }
+  if (d.date && d.date < today()) { done.textContent = 'That date has already passed. Please pick today or a later date.'; form.date.focus(); return null; }
+  const city = d.city === '__other' ? (d.cityOther || '').trim() : (d.city || '');
+  d.where = [city, d.state].filter(Boolean).join(', ');
+  d.text = [`Shoot enquiry — ${d.type}`, `Name: ${d.name}`, `Reply to: ${d.reply}`, d.date && `Date: ${d.date}`, d.where && `Location: ${d.where}`, d.msg && `\n${d.msg}`].filter(Boolean).join('\n');
+  return d;
+};
+const thanks = (d, how) => { done.textContent = `Thanks, ${d.name.trim().split(' ')[0]} — ${how}`; form.reset(); };
+
+// WhatsApp: opened synchronously inside the click, so browsers never block it
+const openWhatsApp = (d) => { window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(d.text)}`, '_blank', 'noopener'); thanks(d, 'WhatsApp is open with your enquiry, just press send.'); };
+waBtn.addEventListener('click', () => { const d = read(); if (d) openWhatsApp(d); });
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const d = read(); if (!d) return;
+
+  if (EMAIL) {
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending…'; done.textContent = '';
+    try {
+      const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ _subject: `New shoot enquiry — ${d.type} — ${d.name}`, _template: 'table', _replyto: /@/.test(d.reply) ? d.reply : undefined,
+          Name: d.name, 'Reply to': d.reply, 'Type of shoot': d.type, Date: d.date || '—', Location: d.where || '—', Message: d.msg || '—' }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      thanks(d, 'your enquiry is in my inbox. I’ll get back to you soon.');
+    } catch (err) {
+      // network or service problem: fall back to the visitor's own email app so nothing is lost
+      done.textContent = 'Couldn’t send just now — opening your email app instead.';
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Shoot enquiry — ' + d.type)}&body=${encodeURIComponent(d.text)}`;
+    } finally { sendBtn.disabled = false; sendBtn.textContent = 'Send enquiry ↗'; }
+    return;
+  }
+  if (WHATSAPP) return openWhatsApp(d);
+
+  // Instagram fallback: open the DM first (inside the click), then copy
+  window.open(`https://ig.me/m/${INSTAGRAM}`, '_blank', 'noopener');
+  try { await navigator.clipboard.writeText(d.text); thanks(d, 'your enquiry is copied. Paste it into the Instagram chat that just opened.'); }
+  catch { done.textContent = 'Instagram is open. Copy your message from the form and send it there.'; }
+});
+
+/* Book a shoot from any page lands on the form */
+if (location.hash === '#book') setTimeout(() => form.querySelector('input').focus({ preventScroll: true }), 400);
+
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px 15% 0px' });   // starts just before it scrolls in
+document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = i * 0.05 + 's'; io.observe(el); });
+</script>
+<script type="module" src="assets/liquid-nav.js"></script>
+</body>
+</html>

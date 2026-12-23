@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* refresh always starts at the top (links to a section, like #book, still jump there) */if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)scrollTo(0,0);else addEventListener('DOMContentLoaded',function(){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();});</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Het Dhameliya</title>
+<meta name="description" content="About Het Dhameliya, a cinematographer and photographer for concerts, live music, events, portraits and films.">
+<meta name="theme-color" content="#013E37">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Het Dhameliya">
+<meta property="og:title" content="About — Het Dhameliya">
+<meta property="og:description" content="About Het Dhameliya, a cinematographer and photographer for concerts, live music, events, portraits and films.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,500;0,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/page.css">
+<style>
+  .intro{margin-top:calc(80 * var(--u));align-items:start}
+  .pic{grid-column:1 / span 4}
+  .pic .fig{display:block;margin-bottom:var(--gap)}
+  .pic .frame{position:relative;aspect-ratio:3/4;overflow:hidden;background:#707070}
+  .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.15)}
+  .pic .frame::after{content:"";position:absolute;inset:0;opacity:.2;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+  .text{grid-column:6 / span 7}
+  .text .fig{display:block;margin-bottom:var(--gap)}
+  .statement{font-size:calc(44 * var(--u));line-height:1.12;font-weight:700;font-style:italic;letter-spacing:-.01em}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--gap);margin-top:calc(72 * var(--u));padding-top:var(--gap)}
+  .facts ul{list-style:none;margin-top:14px;font-size:15px;line-height:1.6;font-weight:500}
+  .facts a{border-bottom:1px solid var(--line);transition:border-color .25s}
+  .facts a:hover{border-color:var(--white)}
+  .band{margin-top:calc(120 * var(--u))}
+  .band-cap{display:flex;justify-content:space-between;padding:0 var(--m) var(--gap)}
+  .band-frame{--o:0;position:relative;width:100%;aspect-ratio:1580/889;overflow:hidden;
+    clip-path:inset(0 calc((1 - var(--o)) * var(--m)) round calc((1 - var(--o)) * 2px))}
+  .band-frame img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.08 - .08 * var(--o)));transform-origin:30% 60%;will-change:transform}
+  @media (max-width:767px){
+    .pic{grid-column:1 / -1}
+    .text{grid-column:1 / -1;margin-top:40px}
+    .statement{font-size:26px}
+    .facts{grid-template-columns:1fr 1fr;row-gap:28px}
+    }
+</style>
+<link rel="stylesheet" href="assets/footer.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="logo ui" href="index.html">HetDhameliya</a>
+    <div class="links ui"><a href="index.html">Home</a><span>/</span><a href="work.html">Work</a><span>/</span><a class="on" href="about.html">About</a><span>/</span><a href="contact.html">Contact</a></div>
+    <a class="book ui" href="contact.html#book">Book a shoot ↗</a>
+  </nav>
+
+  <header class="head">
+    <h1 class="title">About</h1>
+    <div class="ui head-note">Films &amp; Stills</div>
+  </header>
+
+  <section class="grid intro">
+    <div class="pic rise">
+      <span class="label fig">Fig. 02 — Self</span>
+      <div class="frame"><img src="assets/about-portrait.webp" alt="Portrait of Het Dhameliya in a white kurta and scarf, smiling"></div>
+    </div>
+    <div class="text">
+      <span class="label fig rise">( Het Dhameliya )</span>
+      <p class="statement rise">Het Dhameliya is a cinematographer and photographer, who frames the noise into something you can feel.</p>
+      <div class="facts rule rise">
+        <div>
+          <span class="label">What I shoot</span>
+          <ul><li>Concerts &amp; live music</li><li>Events &amp; festivals</li><li>Portraits</li><li>Films</li></ul>
+        </div>
+        <div>
+          <span class="label">See more</span>
+          <ul><li><a href="work.html">The work ↗</a></li><li><a href="https://www.instagram.com/het.dhameliya/" target="_blank" rel="noopener">Instagram ↗</a></li></ul>
+        </div>
+        <div>
+          <span class="label">Booking</span>
+          <ul><li><a href="contact.html#book">Book a shoot ↗</a></li><li><a href="contact.html">Contact ↗</a></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- full-bleed band: the frame opens from the page margins to edge-to-edge as it scrolls in -->
+  <section class="band" id="band">
+    <div class="band-cap"><span class="label">Fig. 03 — Explore the unexplored</span><span class="label">( On location )</span></div>
+    <div class="band-frame"><img src="assets/explore.webp" srcset="assets/explore-800.webp 800w, assets/explore.webp 1580w" sizes="100vw" alt="Het Dhameliya sitting on rocks by a lake, smiling, with the words Explore the Unexplored"></div>
+  </section>
+
+
+  <footer class="wf">
+  <div class="wf-box">
+    <div class="wf-top">
+      <div class="wf-say">
+        <span class="wf-h">( Say hello )</span>
+        <p class="wf-lead">Concerts, events, portraits or a film — tell me what you’re planning.</p>
+        <a class="wf-btn" href="contact.html#book">Book a shoot <span aria-hidden="true">↗</span></a>
+      </div>
+      <nav class="wf-cols" aria-label="Footer">
+        <div class="wf-col"><span class="wf-h">What I shoot</span><span>Concerts &amp; live music</span><span>Events &amp; festivals</span><span>Portraits</span><span>Films</span></div>
+        <div class="wf-col"><span class="wf-h">Pages</span><a href="index.html">Home</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+        <div class="wf-col"><span class="wf-h">Connect</span><a href="https://www.instagram.com/het.dhameliya/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a><a href="mailto:hetdhameliyaa.n@gmail.com">Email <span aria-hidden="true">↗</span></a></div>
+      </nav>
+    </div>
+    <div class="wf-mark wf-neon" role="img" aria-label="Dhameliya, written in red neon">
+      <img class="wf-off" src="assets/neon-off-1200.webp" srcset="assets/neon-off-1200.webp 1200w, assets/neon-off-2400.webp 2400w" sizes="(max-width:767px) calc(100vw - 40px), calc(100vw - 80px)" width="2400" height="876" alt="" loading="lazy" decoding="async">
+      <img class="wf-on" src="assets/neon-on-1200.webp" srcset="assets/neon-on-1200.webp 1200w, assets/neon-on-2400.webp 2400w" sizes="(max-width:767px) calc(100vw - 40px), calc(100vw - 80px)" width="2400" height="876" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="wf-base"><span>© 2026 Het Dhameliya</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top <span aria-hidden="true">↑</span></a></div>
+  </div>
+</footer>
+<script src="assets/footer.js" defer></script>
+
+<script>
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px 15% 0px' });   // starts just before it scrolls in
+document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.05 + 's'; io.observe(el); });
+
+/* band: 0 when its top enters the bottom of the screen, 1 once it fills the middle of the screen */
+const frame = document.querySelector('.band-frame');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let ticking = false;
+  const update = () => {
+    const r = frame.getBoundingClientRect();
+    const o = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.75)));
+    frame.style.setProperty('--o', (1 - Math.pow(1 - o, 3)).toFixed(4));
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update); update();
+} else frame.style.setProperty('--o', 1);
+</script>
+<script type="module" src="assets/liquid-nav.js"></script>
+</body>
+</html>
